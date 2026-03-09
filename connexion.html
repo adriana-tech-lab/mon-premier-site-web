@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion</title>
+    <link rel="stylesheet" href="inscription.css">
+</head>
+<body>
+
+<h2>Connexion</h2>
+
+<form id="formConnexion">
+    <tr>
+        <td>Entrez votre email:<br><br> </td>
+      
+        <td>
+        <input type="email" id="emailLogin" placeholder="Email" required><br><br>
+        </td>       
+    </tr>
+    <tr>
+        <td>Mot de passe :<br><br></td>
+        <td>
+        <input type="password" id="passwordLogin" placeholder="Mot de passe" required><br><br>
+        </td>
+    </tr>
+    <button type="submit">Se connecter</button>
+</form>
+
+<p class="info">
+    Pas de compte ?
+    <a href="formulaire.html">S'inscrire</a>
+</p>
+<p class="info">
+    <a href="#" id="passeoubli"> Mot de passe oublie ?</a>
+</p>
+
+<script>
+    function passeoubli(){
+        let utilisateurs = JSON.parse(localStorage.getItem("utilisateurs")) || [];
+        let email = prompt("Veuillez entrer votre email :");
+        if(! email || email === " " ){
+        alert("Email invalide !");
+        return;
+      }
+      let user = utilisateurs.find(user => user.email === email());
+      if(!user){
+        alert("Email non trouve !");
+        return
+      }    
+      let nouveau = prompt("Entrez votre nouveau mot de passe :");
+      if(!nouveau || nouveau === ""){
+        alert("Mot de passe invalide !");
+        return;
+      }
+      let regex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+      if(!regex.test(nouveau)){
+        alert("Le mot de passe doit contenir des chiffres, lettres et caractere speciaux. Au moins 8 caractere !");
+        return;
+      }
+      user.password = nouveau;
+      localStorage.setItem("utilisateurs", JSON.stringify(utilisateurs));
+      localStorage.removeItem("connectedUser");
+      alert("Mot de passe modifier ! Vous pouvez vous reconnecter");
+      window.localStorage.replace("connexion.html");
+    }
+document.getElementById("formConnexion").addEventListener("submit", function(e){
+    e.preventDefault();
+    let emailLogin = document.getElementById("emailLogin").value;
+    let mdpLogin = document.getElementById("passwordLogin").value;
+    let utilisateurs = JSON.parse(localStorage.getItem("utilisateurs")) || [];
+
+    let utilisateur = utilisateurs.find(user =>
+        user.email === emailLogin && user.password === mdpLogin);
+    if(utilisateur){
+        localStorage.setItem("connectedUser", JSON.stringify(utilisateur));
+        alert("Connexion réussie !");
+        window.location.href = "tableau.html";
+    } else {
+        alert("Email ou mot de passe incorrect !");
+    } 
+});
+</script>
+
+</body>
+</html>

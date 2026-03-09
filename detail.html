@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Détails utilisateur</title>
+    <link rel="stylesheet" href="inscription.css">
+</head>
+<body>
+
+<h1>Détails du compte</h1>
+
+<div id="details"></div>
+
+<br>
+<a href="tableau.html" class="btn-retour">⬅ Retour</a>
+
+<script>
+let utilisateurs = JSON.parse(localStorage.getItem("utilisateurs")) || [];
+let index = localStorage.getItem("detailIndex");
+
+let user = utilisateurs[index];
+
+let div = document.getElementById("details");
+
+div.innerHTML = `
+<p><strong>Nom :</strong> ${user.nom}</p>
+<p><strong>Prénom :</strong> ${user.prenom}</p>
+<p><strong>Âge :</strong> ${user.age}</p>
+<p><strong>Email :</strong> ${user.email}</p>
+<p><strong>Sexe :</strong> ${user.sexe}</p>
+`;
+let utilisateurConnecte = JSON.parse(localStorage.getItem("utilisateurConnecte"));
+if(!utilisateurConnecte){
+    alert("acces refuse !");
+    window.location.href = "connexion.html";
+}
+</script>
+
+</body>
+</html>

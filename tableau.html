@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des inscrits</title>
+    <link rel="stylesheet" href="inscription.css">
+</head>
+<body>
+    <h2>Liste des inscrits</h2>
+    <div class="top-bar">
+        <a href="formulaire.html" class="btn-ajouter">+ Ajouter</a>
+    </div>
+<table border="3">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            
+            <th>Age</th>
+            
+            
+        </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+</table>
+
+<script>
+let utilisateurs = JSON.parse(localStorage.getItem("utilisateurs")) || [];
+let tbody = document.getElementById("tbody");
+
+function afficher(){
+    tbody.innerHTML = "";
+
+    utilisateurs.forEach((user, index)=>{
+        let row = `
+        <tr>
+            <td>${user.nom}</td>
+            <td>${user.prenom}</td>
+            
+            <td>${user.age}</td>
+            
+            <td>
+                <button class='oil' onclick="detail(${index})">Détail</button>
+                <button class='li' onclick="supprimer(${index})">Supprimer</button>
+                <button class='ri'onclick="deconnexion(${index})">Deconnexion</button>
+                <div id="de${index}" style="display:none; margin-top:5px; ">
+                    <input type="password" id="md" placecholder="Mot de passe">
+                    <button onclick="confir(${index})">Ok</button>
+                    <button onclick="motdepas(${index})">Mot de passe oublie ?</button>
+                </div>
+
+            </td>
+        </tr>
+        `;
+        tbody.innerHTML += row;
+    });
+}
+
+function supprimer(index){
+    if(confirm("Voulez-vous vraiment supprimer ?")){
+        utilisateurs.splice(index,1);
+        localStorage.setItem("utilisateurs", JSON.stringify(utilisateurs));
+        afficher();
+    }
+}
+
+function detail(index){
+    localStorage.setItem("detailIndex", index);
+    window.location.href = "detail.html";
+}
+function deconnexion(index){
+     let connectedUser = JSON.parse(localStorage.getItem("connectedUser"));
+    if(!connectedUser){
+        alert("Utilisateur non trouve");
+        return;
+    }
+    let mdp = prompt("Veuillez saisir votre mot de passe");
+    if(mdp === null) 
+    return;
+    if(confirm("Voulez-vous vraiment vous deconnecter ?")){
+        let utilisateurs = JSON.parse(localStorage.getItem("utilisateurs")) || [];
+        utilisateurs = utilisateurs.filter(user => !(user.nom === connectedUser.nom && user.prenom === connectedUser.prenom
+        && user.email === connectedUser.email));
+        localStorage.setItem("utilisateurs", JSON.stringify(utilisateurs));
+        localStorage.removeItem("connectedUser");
+        window.location.replace("connexion.html");
+    }
+    else{
+        alert("Mot de passe incorrect !");
+    }
+}
+afficher();
+</script>
+
+</body>
+</html>

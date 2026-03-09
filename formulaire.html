@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire d'inscription</title>
+    <link rel="stylesheet" href="inscription.css">
+</head>
+<body>
+
+<h2>S'inscrire</h2>
+
+<form id="formInscription">
+
+<table>
+    <tr>
+        <td>Nom :</td>
+        <td><input type="text" id="nom" placeholder="nom" required></td>
+    </tr>
+
+    <tr>
+        <td>Prénom :</td>
+        <td><input type="text" id="prenom" placeholder="prenom" required></td>
+    </tr>
+
+    <tr>
+        <td>Âge :</td>
+        <td><input type="number" id="age" placeholder="age" required></td>
+    </tr>
+
+    <tr>
+        <td>Email :</td>
+        <td><input type="email" id="email" placeholder="email" required></td>
+    </tr>
+
+    <tr>
+        <td>Mot de passe :</td>
+        <td><input type="password" id="password" placeholder="mot de passe" required></td>
+    </tr>
+    <tr>
+        <td>Confirmation :</td>
+        <td>
+            <input type="password" id="password2" placeholder="confirmation" required><br>
+        </td>
+    <tr>
+        <td>Sexe :</td>
+        <td>
+            <input type="radio" name="sexe" value="Homme" required> Homme
+            <input type="radio" name="sexe" value="Femme"> Femme
+        </td>
+    </tr>
+</table>
+
+<button type="submit">S'inscrire</button>
+
+<p class="info">
+    Déjà un compte ?
+    <a href="connexion.html">Se connecter</a>
+</p>
+
+<script>
+    document.getElementById("formInscription").addEventListener("submit", function(e){
+    e.preventDefault();
+    console.log("Formulaire soumis");
+
+    let nom = document.getElementById("nom").value;
+    let prenom = document.getElementById("prenom").value;
+    let age = document.getElementById("age").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let password2 = document.getElementById("password2").value;
+    let sexe = document.querySelector('input[name="sexe"]:checked').value;
+    console.log({nom, prenom, password, password2,sexe,age,email});
+    let utilisateurs = JSON.parse(localStorage.getItem("utilisateurs")) || [];
+    if(password !== password2){
+        alert("Les mots de passe ne correspondent pas !");
+        return;
+    }
+
+    let regex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+    if(!regex.test(password)){
+        alert("Le mot de passe doit contenir des chiffres, lettres et caractere speciaux. Au moins 8 caractere !");
+        return;
+    }
+    let existeEmail = utilisateurs.find(user => user.email === email);
+    if(existeEmail){
+        alert("Cet email est utilise !");
+        return;
+    }
+    let existe = utilisateurs.find(user => user.nom === nom && user.prenom === prenom && user.email === email);
+    if(existe){
+        alert("Utilisateur déjà existant !");
+        return;
+    }
+    let utilisateur = {
+        nom,
+        prenom,
+        age,
+        email,
+        password,
+        sexe
+    }
+    utilisateurs.push(utilisateur);
+    localStorage.setItem("utilisateurs", JSON.stringify(utilisateurs));
+    alert("Inscription réussie !");
+    window.location.href = "connexion.html";
+});
+</script>
+</form>
+</body>
+</html>
